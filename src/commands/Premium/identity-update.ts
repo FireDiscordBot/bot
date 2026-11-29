@@ -65,7 +65,7 @@ export default class IdentityUpdate extends Command {
               .setRequired(false)
               .setValue(command.guild.settings.get("identity.bio"))
               .setStyle(TextInputStyles.PARAGRAPH)
-              .setMaxLength(190)
+              .setMaxLength(300)
           ),
         new LabelComponent()
           .setId(3)
