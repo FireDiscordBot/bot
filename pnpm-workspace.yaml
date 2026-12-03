@@ -1,6 +1,3 @@
 allowBuilds:
-  discord.js: true
+  discord.js@git+https://github.com/FireDiscordBot/discord.js.git: true
   tesseract.js: true
-
-onlyBuiltDependencies:
-  - discord.js

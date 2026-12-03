@@ -22,7 +22,7 @@ importers:
         version: 0.0.7
       centra:
         specifier: ^2.7.0
-        version: 2.7.0
+        version: 2.7.0(debug@4.4.3)
       chalk:
         specifier: ^5.6.2
         version: 5.6.2
@@ -40,7 +40,7 @@ importers:
         version: 0.38.38
       discord.js:
         specifier: github:FireDiscordBot/discord.js
-        version: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/d4a4c2b84dfe13c80683b12cc1b6b57643dba425
+        version: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/6103855b74ade76ec90f47df88d9edc4a15a94f7
       dotenv-extended:
         specifier: ^2.9.0
         version: 2.9.0
@@ -334,6 +334,7 @@ packages:
   '@opentelemetry/sdk-trace-base@2.5.0':
     resolution: {integrity: sha512-VzRf8LzotASEyNDUxTdaJ9IRJ1/h692WyArDBInf5puLCjxbICD6XkHgpuudis56EndyS7LYFmtTMny6UABNdQ==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
@@ -359,6 +360,7 @@ packages:
   '@sapphire/shapeshift@3.9.7':
     resolution: {integrity: sha512-4It2mxPSr4OGn4HSQWGmhFMsNFGfFVhWeRPCRwbH972Ek2pzfGRZtb0pJ4Ze6oIzcyh2jw7nUDa6qGlWofgd9g==}
     engines: {node: '>=v16'}
+    deprecated: Shapeshift was created when other validation libraries had significant limitations in performance and error reporting. Those advantages have diminished as libraries such as Zod have become faster and improved their error messages, while also gaining broader environment support, a larger community, and custom error printers.
 
   '@sentry/core@10.38.0':
     resolution: {integrity: sha512-1pubWDZE5y5HZEPMAZERP4fVl2NH3Ihp1A+vMoVkb3Qc66Diqj1WierAnStlZP7tCx0TBa0dK85GTW/ZFYyB9g==}
@@ -507,7 +509,7 @@ packages:
     engines: {node: '>=0.4.0'}
 
   discord-akairo@https://codeload.github.com/discord-akairo/discord-akairo/tar.gz/905f69382957023601ebbb6f8a3a8b6b0f615bd1:
-    resolution: {tarball: https://codeload.github.com/discord-akairo/discord-akairo/tar.gz/905f69382957023601ebbb6f8a3a8b6b0f615bd1}
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/discord-akairo/discord-akairo/tar.gz/905f69382957023601ebbb6f8a3a8b6b0f615bd1}
     version: 8.1.0
 
   discord-api-types@0.36.3:
@@ -519,9 +521,9 @@ packages:
   discord-api-types@0.38.40:
     resolution: {integrity: sha512-P/His8cotqZgQqrt+hzrocp9L8RhQQz1GkrCnC9TMJ8Uw2q0tg8YyqJyGULxhXn/8kxHETN4IppmOv+P2m82lQ==}
 
-  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/d4a4c2b84dfe13c80683b12cc1b6b57643dba425:
-    resolution: {tarball: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/d4a4c2b84dfe13c80683b12cc1b6b57643dba425}
-    version: 13.18.8-fire
+  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/6103855b74ade76ec90f47df88d9edc4a15a94f7:
+    resolution: {gitHosted: true, integrity: sha512-vWW802LHNyxe7mUG0qUuYnEfgKhvn+AD0V/+jHPdpcgHCtTM0HQiK9EzUwEsT+cwMNsA57KAuxpzAQnsFcxYAA==, tarball: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/6103855b74ade76ec90f47df88d9edc4a15a94f7}
+    version: 13.18.11-fire
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
 
   dotenv-extended@2.9.0:
@@ -1290,9 +1292,9 @@ snapshots:
 
   camelcase@5.3.1: {}
 
-  centra@2.7.0:
+  centra@2.7.0(debug@4.4.3):
     dependencies:
-      follow-redirects: 1.15.11
+      follow-redirects: 1.15.11(debug@4.4.3)
     transitivePeerDependencies:
       - debug
 
@@ -1328,7 +1330,7 @@ snapshots:
 
   discord-api-types@0.38.40: {}
 
-  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/d4a4c2b84dfe13c80683b12cc1b6b57643dba425:
+  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/6103855b74ade76ec90f47df88d9edc4a15a94f7:
     dependencies:
       '@discordjs/builders': 0.16.0
       '@discordjs/collection': 0.7.0
@@ -1378,7 +1380,9 @@ snapshots:
 
   fast-deep-equal@3.1.3: {}
 
-  follow-redirects@1.15.11: {}
+  follow-redirects@1.15.11(debug@4.4.3):
+    optionalDependencies:
+      debug: 4.4.3
 
   form-data@4.0.5:
     dependencies:

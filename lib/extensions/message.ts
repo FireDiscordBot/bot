@@ -1605,7 +1605,9 @@ export class FireMessage extends Message {
       main.addComponents(new TextDisplayComponent({ content }));
     if (singleEmbedNoFields) {
       const embed = quoting.embeds.at(0);
-      const isVideoEmbed = !!embed.video?.url;
+      const isVideoEmbed =
+        // ignore html embedded videos from the likes of twitter
+        !!embed.video?.url && embed.video.contentType != "text/html";
       if (embed.title)
         main.addComponents(
           new TextDisplayComponent({
@@ -2885,7 +2887,9 @@ export class FireMessage extends Message {
 
     if (singleEmbedNoFields) {
       const embed = this.embeds.at(0);
-      const isVideoEmbed = !!embed.video?.url;
+      const isVideoEmbed =
+        // ignore html embedded videos from the likes of twitter
+        !!embed.video?.url && embed.video.contentType != "text/html";
       if (embed.title)
         container.addComponents(
           new TextDisplayComponent({
