@@ -643,6 +643,14 @@ export class FireMessage extends Message {
         `Member is of type ${member?.constructor.name ?? typeof member}`
       );
 
+    // prevent quoting essential staff channels unless team
+    if (
+      (this.channel.parentId == "880668123823476776" ||
+        this.channel.parentId == "880194543901900831") &&
+      !member?.roles.cache.has("885232499729518622")
+    )
+      return "forbidden";
+
     // check thread members if private thread
     if (this.channel.type == "GUILD_PRIVATE_THREAD") {
       const threadMember = await (this.channel as ThreadChannel).members.fetch(
