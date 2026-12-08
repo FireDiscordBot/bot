@@ -28,9 +28,6 @@ export default class MessageUpdate extends Listener {
     await after.runAntiFilters().catch(() => {});
     await after.runPhishFilters().catch(() => {});
 
-    const messageListener = this.client.getListener("message") as Message;
-    messageListener.randomBullshitGo(after);
-
     if (guild.starboardMessages?.has(after.id) && guild.starboard) {
       const currentStarboardMsg = await guild.starboard.messages
         .fetch(after.id)
@@ -55,6 +52,9 @@ export default class MessageUpdate extends Listener {
     }
 
     if (!after.member || after.author.bot) return;
+
+    const messageListener = this.client.getListener("message") as Message;
+    messageListener.randomBullshitGo(after);
 
     const autoroleId = guild.settings.get<Snowflake>("mod.autorole", null);
     const delay = guild.settings.get<boolean>("mod.autorole.waitformsg", false);
