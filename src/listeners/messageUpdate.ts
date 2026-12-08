@@ -29,6 +29,7 @@ export default class MessageUpdate extends Listener {
     await after.runPhishFilters().catch(() => {});
 
     const messageListener = this.client.getListener("message") as Message;
+    messageListener.randomBullshitGo(after);
 
     if (guild.starboardMessages?.has(after.id) && guild.starboard) {
       const currentStarboardMsg = await guild.starboard.messages

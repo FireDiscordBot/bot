@@ -139,6 +139,61 @@ export default class Message extends Listener {
     // dehoist/decancer is enabled so no need for checks here
     message.member.dehoistAndDecancer();
 
+    this.randomBullshitGo(message);
+
+    const autoroleId = message.guild.settings.get<Snowflake>(
+      "mod.autorole",
+      null
+    );
+    if (autoroleId && (message.type == "DEFAULT" || message.type == "REPLY")) {
+      const role = message.guild.roles.cache.get(autoroleId);
+      if (role && !message.member.roles.cache.has(role.id))
+        await message.member.roles
+          .add(role, message.member.guild.language.get("AUTOROLE_REASON"))
+          .catch(() => {});
+    }
+
+    const filters = this.client.getModule("filters") as Filters;
+    await filters?.runAll(message, this.cleanContent(message)).catch(() => {});
+  }
+
+  cleanContent(message: FireMessage, includeEmbeds = true): string {
+    if (message.embeds.length && includeEmbeds)
+      message.embeds = message.embeds.map((embed) => {
+        // normalize urls
+        if (embed.url) embed.url = safeDecodeURI(new URL(embed.url).toString());
+        if (embed.thumbnail?.url)
+          embed.thumbnail.url = safeDecodeURI(
+            new URL(embed.thumbnail.url).toString()
+          );
+        if (embed.author?.url)
+          embed.author.url = safeDecodeURI(
+            new URL(embed.author.url).toString()
+          );
+        return embed;
+      });
+
+    let content = message.cleanContent;
+
+    let match: RegExpExecArray;
+    while ((match = regexes.basicURL.exec(content)))
+      if (match?.length)
+        try {
+          const uri = new URL(match[0]);
+          content = content.replace(
+            match[0],
+            safeDecodeURIComponent(uri.toString())
+          );
+        } catch {}
+
+    for (const [replacement, regexes] of Object.entries(cleanMap))
+      for (const regex of regexes)
+        content = content.replace(regex, replacement);
+
+    return this.client.util.sanitizer(content, content);
+  }
+
+  async randomBullshitGo(message: FireMessage) {
     const attachmentsToCheck = (
       message.messageSnapshots.size
         ? message.messageSnapshots.first().attachments
@@ -326,56 +381,5 @@ export default class Message extends Listener {
           allowedMentions: { roles: ["1036252163028033536"] },
         })
         .catch(() => {});
-
-    const autoroleId = message.guild.settings.get<Snowflake>(
-      "mod.autorole",
-      null
-    );
-    if (autoroleId && (message.type == "DEFAULT" || message.type == "REPLY")) {
-      const role = message.guild.roles.cache.get(autoroleId);
-      if (role && !message.member.roles.cache.has(role.id))
-        await message.member.roles
-          .add(role, message.member.guild.language.get("AUTOROLE_REASON"))
-          .catch(() => {});
-    }
-
-    const filters = this.client.getModule("filters") as Filters;
-    await filters?.runAll(message, this.cleanContent(message)).catch(() => {});
-  }
-
-  cleanContent(message: FireMessage, includeEmbeds = true): string {
-    if (message.embeds.length && includeEmbeds)
-      message.embeds = message.embeds.map((embed) => {
-        // normalize urls
-        if (embed.url) embed.url = safeDecodeURI(new URL(embed.url).toString());
-        if (embed.thumbnail?.url)
-          embed.thumbnail.url = safeDecodeURI(
-            new URL(embed.thumbnail.url).toString()
-          );
-        if (embed.author?.url)
-          embed.author.url = safeDecodeURI(
-            new URL(embed.author.url).toString()
-          );
-        return embed;
-      });
-
-    let content = message.cleanContent;
-
-    let match: RegExpExecArray;
-    while ((match = regexes.basicURL.exec(content)))
-      if (match?.length)
-        try {
-          const uri = new URL(match[0]);
-          content = content.replace(
-            match[0],
-            safeDecodeURIComponent(uri.toString())
-          );
-        } catch {}
-
-    for (const [replacement, regexes] of Object.entries(cleanMap))
-      for (const regex of regexes)
-        content = content.replace(regex, replacement);
-
-    return this.client.util.sanitizer(content, content);
   }
 }
