@@ -40,7 +40,7 @@ importers:
         version: 0.38.38
       discord.js:
         specifier: github:FireDiscordBot/discord.js
-        version: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/374d14ef3a783aee295524d57771519883094d2b
+        version: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/7dc811d28e428d562c4f6a659dcb421e47e6cfb3
       dotenv-extended:
         specifier: ^2.9.0
         version: 2.9.0
@@ -521,9 +521,9 @@ packages:
   discord-api-types@0.38.40:
     resolution: {integrity: sha512-P/His8cotqZgQqrt+hzrocp9L8RhQQz1GkrCnC9TMJ8Uw2q0tg8YyqJyGULxhXn/8kxHETN4IppmOv+P2m82lQ==}
 
-  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/374d14ef3a783aee295524d57771519883094d2b:
-    resolution: {gitHosted: true, integrity: sha512-ooe+uGKkhrMVb5Q/jniPPPN/jUonUSNZwJziIHf5DTHlG6MDYmFGF9Oy/ljJuxvCGBvsfbeIiDyIUDBlzi5FFw==, tarball: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/374d14ef3a783aee295524d57771519883094d2b}
-    version: 13.18.12-fire
+  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/7dc811d28e428d562c4f6a659dcb421e47e6cfb3:
+    resolution: {gitHosted: true, integrity: sha512-PLhJHZso6CcV8NXC6IZwFRfLBfBc03X5riUTGRXwqBcgdf1THyBN/7Z2vMAsI++HUjb2X1KfL/5HT16uc02ovA==, tarball: https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/7dc811d28e428d562c4f6a659dcb421e47e6cfb3}
+    version: 13.18.13-fire
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
 
   dotenv-extended@2.9.0:
@@ -1330,7 +1330,7 @@ snapshots:
 
   discord-api-types@0.38.40: {}
 
-  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/374d14ef3a783aee295524d57771519883094d2b:
+  discord.js@https://codeload.github.com/FireDiscordBot/discord.js/tar.gz/7dc811d28e428d562c4f6a659dcb421e47e6cfb3:
     dependencies:
       '@discordjs/builders': 0.16.0
       '@discordjs/collection': 0.7.0
