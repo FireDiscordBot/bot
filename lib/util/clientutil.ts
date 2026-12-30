@@ -1347,10 +1347,10 @@ export class Util extends ClientUtil {
   getSpecialCouponEligibility(member: FireMember) {
     if (member.guild?.id != this.client.config.fireGuildId) return null;
     const roles = member.roles.cache;
-    if (roles.has("620512846232551427") && roles.has("745392985151111338"))
+    if (roles.has("620512846232551427") && roles.has("1587840038798889082"))
       return CouponType.BOOSTER_AND_SUB;
     else if (roles.has("620512846232551427")) return CouponType.BOOSTER;
-    else if (roles.has("745392985151111338")) return CouponType.TWITCHSUB;
+    else if (roles.has("1587840038798889082")) return CouponType.TWITCHSUB;
     else if (roles.has("564061443448766464")) return CouponType.MEMBER;
   }
 
